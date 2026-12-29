@@ -73,12 +73,29 @@ function calcadao(){
 }
 function poste(a){if(a<-60||a>W+60)return;const m=cor('#2f2a2c','#07070d');linha([a,462,a,300],m,5);linha([a-18,304,a+18,304],m,3);
  for(const d of[-18,18]){bola(a+d,312,6,cor('#f2e6c4','#fff0b8'));luz(a+d,312,55)}}
-// Se existir assets/fundo.jpg (foto ou arte sua), ela substitui o fundo desenhado.
+// assets/fundo.jpg é o cenário; o desenho em canvas fica de reserva se a imagem não carregar.
 const foto=new Image();foto.src='assets/fundo.jpg';
+// Arte de fundo: escala proporcional, com uma pequena folga lateral para a câmera percorrer.
+function cenaFoto(t){
+ const s=Math.max(W*1.12/foto.naturalWidth,H/foto.naturalHeight),w=foto.naturalWidth*s,h=foto.naturalHeight*s,
+  a=-cam/1400*(w-W),b=-(h-H)*.28;
+ x.drawImage(foto,a,b,w,h);
+ // posições em fração da imagem, para acompanhar a câmera
+ const px=u=>a+u*w,py=v=>b+v*h;
+ for(let i=0;i<34;i++){const y=.525+rnd(i+1)*.065,u=.27+rnd(i)*(.035+(y-.525)*.6);
+  x.globalAlpha=Math.max(0,Math.sin(t*3+i*2.4))*.7*(1-noite*.6);ret(px(u),py(y),3+rnd(i+5)*8,1.5,'#ffe9b0')}
+ x.globalAlpha=1;
+ if(noite<.01)return;
+ x.globalCompositeOperation='multiply';ret(0,0,W,H,mix('#ffffff','#34427a',noite));
+ x.globalCompositeOperation='lighter';x.globalAlpha=.8;
+ for(const[u,v]of[[.618,.108],[.642,.102],[.658,.118],[.628,.130]]){luz(px(u),py(v),34)}
+ x.globalAlpha=.3;luz(px(.642),py(.69),170);
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';
+}
 function quadro(ms){
  const t=ms/1000;cam+=((teclas.ArrowRight||teclas.d?1:0)-(teclas.ArrowLeft||teclas.a?1:0))*5;cam=Math.max(0,Math.min(1400,cam));
  noite+=(alvo-noite)*.04;
- if(foto.complete&&foto.naturalWidth){const w=Math.max(W*1.4,foto.naturalWidth*H/foto.naturalHeight);x.drawImage(foto,-cam/1400*(w-W),0,w,H)}
+ if(foto.complete&&foto.naturalWidth)cenaFoto(t);
  else{ceu(t);orla();mar(t);jangada(380-cam*.2,322,.45,t);jangada(900-cam*.3,345,.8,t);ponte();calcadao();estoril();
   for(let i=0;i<8;i++){const a=i*330+80-cam;if(a>-150&&a<W+150)coqueiro(a,450,180+rnd(i)*60,t,i%2?1:-1)}
   for(let i=0;i<8;i++)poste(i*360+250-cam)}
