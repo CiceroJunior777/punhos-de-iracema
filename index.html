@@ -6,7 +6,15 @@
 <style>:root{color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 body{margin:0;background:#0d1020;color:#f3e9dc;font:15px system-ui,sans-serif;text-align:center}
 canvas{display:block;width:100%;max-width:calc(88vh*16/9);margin:auto;touch-action:none}
-p{margin:8px}button{font:inherit;padding:6px 14px}</style></head><body>
-<canvas id="c" width="960" height="540" aria-label="Orla da Praia de Iracema"></canvas>
-<p>Setas, A/D ou arraste para percorrer a orla. <button id="t">Trocar entardecer/noite</button></p>
-<script src="cenario.js"></script></body></html>
+p{margin:8px}button{font:inherit;padding:6px 14px;touch-action:none;user-select:none;-webkit-user-select:none}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px}nav span{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.ativo{outline:2px solid #ffb347}</style></head><body>
+<canvas id="c" width="960" height="540" aria-label="Lutador na orla da Praia de Iracema"></canvas>
+<nav>
+<span><button data-k="esq">◀</button><button data-k="dir">▶</button><button data-k="corre">Correr</button><button data-k="pulo">Pular</button><button data-k="def">Defender</button></span>
+<span><button data-k="j">Jab</button><button data-k="u">Soco baixo</button><button data-k="k">Chute frontal</button><button data-k="l">Chute lateral</button><button data-k="c">Combo</button></span>
+<span><button data-k="h">Apanhar</button><button data-k="t">Atordoado</button><button data-k="g">Levantar</button><button data-k="v">Comemorar</button></span>
+</nav>
+<p>Teclado: setas ou A/D andam, Shift corre, ↑/W/espaço pula, ↓/S defende. J jab (repita para encadear o gancho), U soco baixo, K e L chutes, C combo, H apanhar, T atordoado, G levantar, V comemorar. <button id="t">Trocar entardecer/noite</button></p>
+<script src="cenario.js"></script>
+<script src="lutador-frames.js"></script>
+<script src="lutador.js"></script></body></html>

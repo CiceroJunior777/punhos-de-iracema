@@ -1,5 +1,5 @@
 const c=document.getElementById('c'),x=c.getContext('2d'),W=960,H=540,HOR=300;
-let cam=600,noite=0,alvo=0,drag=null;const teclas={};
+let cam=0,noite=0,alvo=0;
 const rnd=(n)=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
 const mix=(a,b,t)=>{const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),B=p(b);
  return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t))})`};
@@ -93,16 +93,13 @@ function cenaFoto(t){
  x.globalAlpha=1;x.globalCompositeOperation='source-over';
 }
 function quadro(ms){
- const t=ms/1000;cam+=((teclas.ArrowRight||teclas.d?1:0)-(teclas.ArrowLeft||teclas.a?1:0))*5;cam=Math.max(0,Math.min(1400,cam));
+ const t=ms/1000;
  noite+=(alvo-noite)*.04;
  if(foto.complete&&foto.naturalWidth)cenaFoto(t);
  else{ceu(t);orla();mar(t);jangada(380-cam*.2,322,.45,t);jangada(900-cam*.3,345,.8,t);ponte();calcadao();estoril();
   for(let i=0;i<8;i++){const a=i*330+80-cam;if(a>-150&&a<W+150)coqueiro(a,450,180+rnd(i)*60,t,i%2?1:-1)}
   for(let i=0;i<8;i++)poste(i*360+250-cam)}
+ desenhaLutador(ms);
  requestAnimationFrame(quadro)
 }
-addEventListener('keydown',e=>teclas[e.key]=1);addEventListener('keyup',e=>teclas[e.key]=0);
-c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointerup=c.onpointercancel=()=>drag=null;
-c.onpointermove=e=>{if(drag!==null){cam-=e.clientX-drag;drag=e.clientX}};
-document.getElementById('t').onclick=()=>alvo=1-alvo;
-requestAnimationFrame(quadro);
+document.getElementById('t').onclick=e=>{alvo=1-alvo;e.target.blur()};
